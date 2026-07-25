@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arkansas Razorbacks 2026 Transfer Portal Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <span class="hog-icon">🐗</span>
+        <div>
+          <h1>Arkansas Razorbacks</h1>
+          <p class="header-sub">2026 Transfer Portal Dashboard</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="badge">42 Incoming Transfers</span>
+        <span class="badge badge-alt">New Era · Coach Ryan Silverfield</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Summary Cards -->
+  <section class="summary-bar" id="summaryCards">
+    <div class="card-stat">
+      <span class="stat-num" id="totalPlayers">0</span>
+      <span class="stat-label">Total Transfers</span>
+    </div>
+    <div class="card-stat">
+      <span class="stat-num" id="avgRating">0</span>
+      <span class="stat-label">Avg On3 Rating</span>
+    </div>
+    <div class="card-stat">
+      <span class="stat-num" id="power4Count">0</span>
+      <span class="stat-label">Power 4 Schools</span>
+    </div>
+    <div class="card-stat">
+      <span class="stat-num" id="positionCount">0</span>
+      <span class="stat-label">Positions Filled</span>
+    </div>
+  </section>
+
+  <!-- Controls -->
+  <section class="controls-bar">
+    <div class="controls-inner">
+      <div class="control-group">
+        <label for="posFilter">Position</label>
+        <select id="posFilter">
+          <option value="all">All Positions</option>
+          <option value="QB">QB</option>
+          <option value="RB">RB</option>
+          <option value="WR">WR</option>
+          <option value="TE">TE</option>
+          <option value="OL">OL</option>
+          <option value="DL">DL</option>
+          <option value="EDGE">EDGE</option>
+          <option value="LB">LB</option>
+          <option value="DB">DB</option>
+          <option value="K">K</option>
+          <option value="LS">LS</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="schoolFilter">Prev. School</label>
+        <select id="schoolFilter">
+          <option value="all">All Schools</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="statView">Stat View</label>
+        <div class="toggle-group" id="statView">
+          <button class="toggle-btn active" data-view="traditional">Traditional</button>
+          <button class="toggle-btn" data-view="advanced">Advanced</button>
+          <button class="toggle-btn" data-view="both">Both</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <label for="search">Search</label>
+        <input type="text" id="search" placeholder="Player name..." />
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Player Table -->
+    <section class="section-card table-section">
+      <div class="section-header">
+        <h2>Transfer Roster</h2>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div class="table-wrapper">
+        <table id="playerTable">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Charts Row -->
+    <div class="charts-row">
+      <section class="section-card chart-card">
+        <h2>Transfers by Position</h2>
+        <div class="chart-container">
+          <canvas id="posChart"></canvas>
+        </div>
+      </section>
+
+      <section class="section-card chart-card">
+        <h2>On3 Rating Distribution</h2>
+        <div class="chart-container">
+          <canvas id="ratingChart"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <!-- Comparison Section -->
+    <section class="section-card compare-section">
+      <h2>Player Comparison</h2>
+      <p class="compare-hint">Select up to 3 players from the table to compare side-by-side.</p>
+      <div class="compare-controls">
+        <button id="clearCompare" class="btn-secondary">Clear Selection</button>
+      </div>
+      <div id="compareGrid" class="compare-grid"></div>
+    </section>
+
+    <!-- Spotlight -->
+    <section class="section-card spotlight-section">
+      <h2>Notable Transfer Spotlight</h2>
+      <div class="spotlight-grid" id="spotlightGrid"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Data sourced from <a href="https://www.wholehogsports.com/transfer/football/" target="_blank">Whole Hog Sports</a>, <a href="https://www.on3.com/sites/hawg-beat/news/arkansas-football-transfer-portal-commit-signee-tracker/" target="_blank">HawgBeat / On3</a>, and public stats via ESPN &amp; CFB Reference. Stats reflect most recent season at previous school.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
